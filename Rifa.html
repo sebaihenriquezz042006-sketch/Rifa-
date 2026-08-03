@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifa Solidaria - Apoyo por Temporal en Chile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-blue: #1D4ED8;
+            --sky-blue: #0284C7;
+            --card-bg: rgba(255, 255, 255, 0.90);
+            --text-main: #0F172A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            /* FONDO EXACTO BASADO EN TU IMAGEN */
+            background-color: #E2E8F0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.08"/></svg>'),
+                              radial-gradient(circle at 20% 20%, rgba(29, 78, 216, 0.35) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 60%, rgba(2, 132, 199, 0.25) 0%, transparent 60%),
+                              linear-gradient(135deg, #F8FAFC 0%, #DBEAFE 50%, #EFF6FF 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Contenedor Maestro para alinear todo perfectamente al centro */
+        .page-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Encabezado */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid rgba(29, 78, 216, 0.15);
+            padding: 3rem 1rem;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: #1E3A8A;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-subtitle {
+            font-size: 1.15rem;
+            color: #475569;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1D4ED8, #38BDF8);
+            color: white;
+            padding: 10px 28px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 50px;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(29, 78, 216, 0.3);
+        }
+
+        /* Tarjetas de Sección perfectamente alineadas */
+        .section-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 45px 40px;
+            margin-bottom: 35px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1E3A8A;
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .section-card p.subtitle {
+            color: #64748B;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Botón de Compra WhatsApp */
+        .btn-buy {
+            background: linear-gradient(135deg, #059669, #10B981);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Cuadrícula de Premios (Perfectamente Cuadrada) */
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .prize-circle-item {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 25px 15px;
+            transition: all 0.3s ease;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .prize-circle-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--royal-blue);
+            box-shadow: 0 12px 25px rgba(29, 78, 216, 0.12);
+        }
+
+        .prize-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #1D4ED8, #38BDF8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 15px rgba(29, 78, 216, 0.25);
+        }
+
+        .prize-circle-item h4 {
+            font-size: 0.95rem;
+            color: #1E293B;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        /* --- TELÓN DE TEATRO PARA PREMIOS SORPRESA --- */
+        .theater-box {
+            position: relative;
+            width: 100%;
+            min-height: 280px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #F8FAFC;
+            border: 2px dashed #CBD5E1;
+            padding: 20px;
+        }
+
+        .curtain {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #0A192F, #1E293B);
+            z-index: 20;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #38BDF8;
+        }
+
+        .curtain.left {
+            left: 0;
+            transform-origin: left;
+        }
+
+        .curtain.right {
+            right: 0;
+            transform-origin: right;
+        }
+
+        .theater-box.open .curtain.left {
+            transform: translateX(-100%);
+        }
+
+        .theater-box.open .curtain.right {
+            transform: translateX(100%);
+        }
+
+        .curtain h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #38BDF8;
+            margin-bottom: 8px;
+        }
+
+        .curtain p {
+            font-size: 1rem;
+            color: #94A3B8;
+            margin-bottom: 15px;
+        }
+
+        .btn-curtain {
+            background: linear-gradient(135deg, #1D4ED8, #38BDF8);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(29, 78, 216, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-curtain:hover {
+            transform: scale(1.05);
+        }
+
+        /* Grid interna de 3 elementos para los premios sorpresa */
+        .prizes-grid-sorpresa {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Sección Ruleta */
+        .roulette-container-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .roulette-wrapper {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            margin: 15px auto;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(29, 78, 216, 0.25);
+            border: 6px solid #1D4ED8;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 28px solid #F43F5E;
+            z-index: 30;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+        }
+
+        .btn-spin {
+            background: linear-gradient(135deg, #1D4ED8, #38BDF8);
+            color: white;
+            border: none;
+            padding: 15px 38px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        .btn-spin:hover {
+            transform: scale(1.04);
+        }
+
+        #winner-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #1D4ED8;
+            margin-top: 20px;
+            min-height: 40px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .config-panel {
+            background: #F8FAFC;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: left;
+            border: 1px solid #E2E8F0;
+            width: 100%;
+        }
+
+        .config-panel h3 {
+            color: #1D4ED8;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .config-panel textarea {
+            width: 100%;
+            height: 80px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            font-size: 0.95rem;
+            resize: vertical;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .btn-update {
+            background: #1D4ED8;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-update:hover {
+            background: #1E40AF;
+        }
+
+        footer {
+            text-align: center;
+            color: #475569;
+            font-size: 0.95rem;
+            margin-top: 50px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-title">Rifa Solidaria 💙</div>
+        <div class="brand-subtitle">Apoyo con amor y solidaridad para una afectada por el temporal en Chile</div>
+        <div class="price-badge">🎟️ Valor del Número: $3.000 CLP</div>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- Sección de Compra / CTA -->
+        <div class="section-card" style="background: rgba(255, 255, 255, 0.95);">
+            <h2>¡Suma tu Granito de Arena!</h2>
+            <p class="subtitle">Compra tus boletos de forma segura y participa por increíbles premios.</p>
+            <a href="https://wa.me/569XXXXXXXX?text=Hola,%20quiero%20comprar%20números%20para%20la%20rifa%20solidaria" target="_blank" style="text-decoration: none;">
+                <button class="btn-buy">¡Comprar mis números vía WhatsApp!</button>
+            </a>
+        </div>
+
+        <!-- Premios Principales -->
+        <div class="section-card">
+            <h2>🏆 Premios Principales</h2>
+            <p class="subtitle">Los mejores premios esperando por ti</p>
+            <div class="prizes-grid">
+                <div class="prize-circle-item">
+                    <div class="prize-icon">🧹</div>
+                    <h4>Aspiradora Robot TOTAL</h4>
+                </div>
+                <div class="prize-circle-item">
+                    <div class="prize-icon">🛰️</div>
+                    <h4>GPS con instalación y 1 año de monitoreo gratis</h4>
+                </div>
+                <div class="prize-circle-item">
+                    <div class="prize-icon">🍽️</div>
+                    <h4>Gift Card: Almuerzo para 2 en Las Trancas</h4>
+                </div>
+                <div class="prize-circle-item">
+                    <div class="prize-icon">🏕️</div>
+                    <h4>Gift Card: 1 noche para 2 en Camping Las Trancas</h4>
+                </div>
+                <div class="prize-circle-item">
+                    <div class="prize-icon">🍣</div>
+                    <h4>Tabla de sushi en La Sushiria</h4>
+                </div>
+                <div class="prize-circle-item">
+                    <div class="prize-icon">🍟</div>
+                    <h4>Freidora de Aire</h4>
+                </div>
+                <div class="prize-circle-item">
+                    <div class="prize-icon">🥣</div>
+                    <h4>Batidora de inmersión</h4>
+                </div>
+                <div class="prize-circle-item">
+                    <div class="prize-icon">☕</div>
+                    <h4>Hervidor eléctrico</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premios Sorpresa con Telón de Teatro -->
+        <div class="section-card">
+            <h2>🎁 Premios Sorpresa</h2>
+            <p class="subtitle">Haz clic para abrir el telón y descubrir los secretos</p>
+            
+            <div class="theater-box" id="theaterBox">
+                <!-- Telón Izquierdo -->
+                <div class="curtain left" id="curtainLeft">
+                    <h3>🎭 Sorpresa</h3>
+                    <p>Haz clic para abrir el telón</p>
+                    <button class="btn-curtain" onclick="abrirTelon()">¡Abrir Telón!</button>
+                </div>
+                <!-- Telón Derecho -->
+                <div class="curtain right" id="curtainRight">
+                    <h3>🎭 Secreto</h3>
+                    <p>¡Grandes premios ocultos!</p>
+                    <button class="btn-curtain" onclick="abrirTelon()">¡Abrir Telón!</button>
+                </div>
+
+                <!-- Contenido Oculto Detrás del Telón -->
+                <div class="prizes-grid-sorpresa" style="padding: 10px 0;">
+                    <div class="prize-circle-item" style="border-color: #38BDF8;">
+                        <div class="prize-icon" style="background: linear-gradient(135deg, #38BDF8, #0284C7);">🛁</div>
+                        <h4>Set de baño de lujo</h4>
+                    </div>
+                    <div class="prize-circle-item" style="border-color: #38BDF8;">
+                        <div class="prize-icon" style="background: linear-gradient(135deg, #38BDF8, #0284C7);">🍷</div>
+                        <h4>Set de picoteo + 1 set de vasos</h4>
+                    </div>
+                    <div class="prize-circle-item" style="border-color: #38BDF8;">
+                        <div class="prize-icon" style="background: linear-gradient(135deg, #38BDF8, #0284C7);">🥂</div>
+                        <h4>Set de picoteo + set de vasos</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ruleta Configurable -->
+        <div class="section-card">
+            <div class="roulette-container-flex">
+                <h2>🎡 Ruleta de Sorteo en Vivo</h2>
+                <p class="subtitle">Gira la ruleta el día del sorteo de forma transparente y elegante</p>
+                
+                <div class="roulette-wrapper">
+                    <div class="pointer"></div>
+                    <canvas id="canvas" width="400" height="400"></canvas>
+                </div>
+                
+                <button class="btn-spin" onclick="girarRuleta()">✨ ¡Girar Ruleta!</button>
+                <div id="winner-display"></div>
+
+                <!-- Panel de Configuración de la Ruleta -->
+                <div class="config-panel">
+                    <h3>⚙️ Personalizar Premios de la Ruleta</h3>
+                    <p style="font-size: 0.9rem; color: #64748B; margin-bottom: 8px;">Edita o cambia los premios separados por comas (,):</p>
+                    <textarea id="rouletteInput">Aspiradora Robot, GPS Monitoreo, Almuerzo Las Trancas, Noche Camping, Sushi La Sushiria, Freidora de Aire, Batidora, Hervidor, Set de Baño, Picoteo y Vasos A, Picoteo y Vasos B</textarea>
+                    <br>
+                    <button class="btn-update" onclick="actualizarRuleta()">Actualizar Ruleta</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>✨ Bases legales: Transparencia total en beneficio de la afectada por el temporal en Chile. ¡Mucho éxito a todos! ✨</p>
+    </footer>
+
+    <script>
+        function abrirTelon() {
+            const theater = document.getElementById('theaterBox');
+            theater.classList.add('open');
+        }
+
+        let premios = [
+            "Aspiradora Robot",
+            "GPS Monitoreo",
+            "Almuerzo Las Trancas",
+            "Noche Camping",
+            "Sushi La Sushiria",
+            "Freidora de Aire",
+            "Batidora",
+            "Hervidor",
+            "Set de Baño",
+            "Picoteo y Vasos A",
+            "Picoteo y Vasos B"
+        ];
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        let anguloActual = 0;
+        let girando = false;
+
+        const colores = [
+            "#1D4ED8", "#38BDF8", "#0EA5E9", "#2563EB", 
+            "#1E40AF", "#60A5FA", "#0284C7", "#3B82F6", 
+            "#059669", "#10B981", "#34D399"
+        ];
+
+        function dibujarRuleta() {
+            const centro = 200;
+            const radio = 190;
+            const totalSectores = premios.length;
+            const anguloPorSector = (2 * Math.PI) / totalSectores;
+
+            ctx.clearRect(0, 0, 400, 400);
+
+            for (let i = 0; i < totalSectores; i++) {
+                const anguloInicio = anguloActual + i * anguloPorSector;
+                const anguloFin = anguloInicio + anguloPorSector;
+
+                ctx.beginPath();
+                ctx.moveTo(centro, centro);
+                ctx.arc(centro, centro, radio, anguloInicio, anguloFin);
+                ctx.closePath();
+
+                ctx.fillStyle = colores[i % colores.length];
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = "#FFFFFF";
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(centro, centro);
+                ctx.rotate(anguloInicio + anguloPorSector / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#FFFFFF";
+                ctx.font = "bold 13px 'Plus Jakarta Sans', sans-serif";
+                
+                let texto = premios[i];
+                if (texto.length > 20) texto = texto.substring(0, 18) + '...';
+                
+                ctx.fillText(texto, radio - 20, 5);
+                ctx.restore();
+            }
+        }
+
+        function actualizarRuleta() {
+            const textoInput = document.getElementById('rouletteInput').value;
+            const nuevosPremios = textoInput.split(',').map(item => item.trim()).filter(item => item.length > 0);
+            
+            if (nuevosPremios.length < 2) {
+                alert("Por favor ingresa al menos 2 premios separados por coma.");
+                return;
+            }
+
+            premios = nuevosPremios;
+            anguloActual = 0;
+            dibujarRuleta();
+            document.getElementById("winner-display").innerText = "¡Ruleta actualizada con éxito! 🎯";
+        }
+
+        function girarRuleta() {
+            if (girando) return;
+            girando = true;
+            document.getElementById("winner-display").innerText = "✨ ¡Girando la ruleta...";
+
+            const totalSectores = premios.length;
+            const anguloPorSector = (2 * Math.PI) / totalSectores;
+            const vueltas = 6 + Math.floor(Math.random() * 4);
+            const sectorGanador = Math.floor(Math.random() * totalSectores);
+            const anguloObjetivo = (2 * Math.PI * vueltas) + (2 * Math.PI - (sectorGanador * anguloPorSector + anguloPorSector / 2));
+
+            let inicioAnimacion = null;
+            const duracion = 4000;
+
+            function animar(tiempoActual) {
+                if (!inicioAnimacion) inicioAnimacion = tiempoActual;
+                const tiempoTranscurrido = tiempoActual - inicioAnimacion;
+                const progreso = Math.min(tiempoTranscurrido / duracion, 1);
+                
+                const easeProgreso = 1 - Math.pow(1 - progreso, 3);
+                
+                anguloActual = easeProgreso * anguloObjetivo;
+                dibujarRuleta();
+
+                if (progreso < 1) {
+                    requestAnimationFrame(animar);
+                } else {
+                    girando = false;
+                    const indiceGanador = (totalSectores - Math.floor((anguloActual % (2 * Math.PI)) / anguloPorSector)) % totalSectores;
+                    document.getElementById("winner-display").innerText = `🎉 ¡Premio Ganador: ${premios[indiceGanador]}! 🎉`;
+                }
+            }
+
+            requestAnimationFrame(animar);
+        }
+
+        dibujarRuleta();
+    </script>
+</body>
+</html>
